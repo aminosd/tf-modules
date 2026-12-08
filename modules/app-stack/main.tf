@@ -3,6 +3,7 @@ resource "google_storage_bucket" "this" {
     project = var.project_id
     name = "${var.project_id}-${each.key}"
     location = var.region
+    uniform_bucket_level_access = true   
     versioning {
       enabled = each.value.versioning
     }
